@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VBET BLAST FIX - Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            margin: 0;
+        }
+        
+        .test-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .coefficient {
+            font-size: 48px;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255,107,107,0.1);
+            border-radius: 10px;
+            border: 2px solid #ff6b6b;
+        }
+        
+        .controls {
+            margin: 20px 0;
+        }
+        
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background: #ff6b6b;
+            color: white;
+            font-weight: bold;
+        }
+        
+        button:hover {
+            background: #ee5a52;
+        }
+        
+        .test-coefficient {
+            font-size: 32px;
+            color: #ffd700;
+            margin: 15px 0;
+        }
+        
+        .multiplier {
+            font-size: 36px;
+            color: #4ecdc4;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🔥 VBET BLAST FIX - Test</h1>
+        
+        <div class="coefficient" id="mainCoeff">1.50</div>
+        <div class="test-coefficient" id="testCoeff">2.25</div>
+        <div class="multiplier" id="multiplier">3.75</div>
+        
+        <div class="controls">
+            <button onclick="startTest()">🚀 Start Test</button>
+            <button onclick="stopTest()">⏹️ Stop</button>
+            <button onclick="changeCoeff()">🔄 Change</button>
+        </div>
+        
+        <p><strong>Test Instructions:</strong></p>
+        <p>1. Install VBET BLAST Monitor FIX extension</p>
+        <p>2. Click "🚀 Start Test" button</p>
+        <p>3. Check extension popup for data</p>
+        
+        <div id="log" style="margin-top: 20px; text-align: left; background: rgba(0,0,0,0.5); padding: 15px; border-radius: 5px; font-family: monospace; max-height: 200px; overflow-y: auto;">
+            <strong>Test Log:</strong><br>
+        </div>
+    </div>
+
+    <script>
+        let isRunning = false;
+        let currentCoeff = 1.50;
+        let testInterval;
+        
+        function log(message) {
+            const logDiv = document.getElementById('log');
+            const time = new Date().toLocaleTimeString();
+            logDiv.innerHTML += `<br>[${time}] ${message}`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+        
+        function startTest() {
+            isRunning = true;
+            log('🚀 Test started');
+            
+            testInterval = setInterval(() => {
+                if (isRunning) {
+                    // Random coefficient change
+                    const change = Math.random() * 0.5;
+                    currentCoeff = (currentCoeff + change).toFixed(2);
+                    
+                    // Update all displays
+                    document.getElementById('mainCoeff').textContent = currentCoeff;
+                    document.getElementById('testCoeff').textContent = (currentCoeff * 1.5).toFixed(2);
+                    document.getElementById('multiplier').textContent = (currentCoeff * 2.5).toFixed(2);
+                    
+                    log(`📊 Coefficient: ${currentCoeff}`);
+                }
+            }, 1500);
+        }
+        
+        function stopTest() {
+            isRunning = false;
+            if (testInterval) {
+                clearInterval(testInterval);
+            }
+            log('⏹️ Test stopped');
+        }
+        
+        function changeCoeff() {
+            currentCoeff = (1 + Math.random() * 10).toFixed(2);
+            
+            document.getElementById('mainCoeff').textContent = currentCoeff;
+            document.getElementById('testCoeff').textContent = (currentCoeff * 1.5).toFixed(2);
+            document.getElementById('multiplier').textContent = (currentCoeff * 2.5).toFixed(2);
+            
+            log(`🔄 Manual change: ${currentCoeff}`);
+        }
+        
+        log('✅ Test page loaded');
+        log('💡 Install VBET BLAST Monitor FIX and test!');
+    </script>
+</body>
+</html>

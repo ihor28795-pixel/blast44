@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLAST Monitor - Дашборд</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Заголовок -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1>🎯 BLAST Monitor Dashboard</h1>
+                <div class="header-controls">
+                    <button class="btn btn-primary" id="refreshData">
+                        <span>🔄</span> Обновить
+                    </button>
+                    <button class="btn btn-secondary" id="exportData">
+                        <span>💾</span> Экспорт
+                    </button>
+                    <button class="btn btn-secondary" id="clearData">
+                        <span>🗑️</span> Очистить
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Основные метрики -->
+        <section class="metrics-section">
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon">📊</div>
+                    <div class="metric-content">
+                        <div class="metric-value" id="totalRecords">0</div>
+                        <div class="metric-label">Всего записей</div>
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-icon">🔺</div>
+                    <div class="metric-content">
+                        <div class="metric-value" id="maxCoefficient">0.00x</div>
+                        <div class="metric-label">Максимальный коэффициент</div>
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-icon">🔻</div>
+                    <div class="metric-content">
+                        <div class="metric-value" id="minCoefficient">0.00x</div>
+                        <div class="metric-label">Минимальный коэффициент</div>
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-icon">📈</div>
+                    <div class="metric-content">
+                        <div class="metric-value" id="avgCoefficient">0.00x</div>
+                        <div class="metric-label">Средний коэффициент</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Фильтры времени -->
+        <section class="filters-section">
+            <div class="filters-content">
+                <h3>🕐 Период анализа</h3>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-period="today">Сегодня</button>
+                    <button class="filter-btn" data-period="week">Неделя</button>
+                    <button class="filter-btn" data-period="month">Месяц</button>
+                    <button class="filter-btn" data-period="all">Все время</button>
+                </div>
+                
+                <div class="custom-date-range">
+                    <input type="date" id="dateFrom" class="date-input">
+                    <span>до</span>
+                    <input type="date" id="dateTo" class="date-input">
+                    <button class="btn btn-small" id="applyCustomRange">Применить</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Графики -->
+        <section class="charts-section">
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>📈 График коэффициентов</h3>
+                        <div class="chart-controls">
+                            <select id="chartType" class="select-input">
+                                <option value="line">Линейный</option>
+                                <option value="bar">Столбчатый</option>
+                                <option value="scatter">Точечный</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="coefficientChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>📊 Распределение коэффициентов</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="distributionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Статистика по времени -->
+        <section class="time-stats-section">
+            <div class="time-stats-grid">
+                <div class="time-stat-card">
+                    <h3>🕐 По часам</h3>
+                    <div class="hourly-chart">
+                        <canvas id="hourlyChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="time-stat-card">
+                    <h3>📅 По дням недели</h3>
+                    <div class="weekly-chart">
+                        <canvas id="weeklyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Таблица данных -->
+        <section class="data-table-section">
+            <div class="table-header">
+                <h3>📋 Детальные данные</h3>
+                <div class="table-controls">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Поиск...">
+                    <select id="itemsPerPage" class="select-input">
+                        <option value="10">10 записей</option>
+                        <option value="25">25 записей</option>
+                        <option value="50">50 записей</option>
+                        <option value="100">100 записей</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Время</th>
+                            <th>Коэффициент</th>
+                            <th>Состояние игры</th>
+                            <th>День недели</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dataTableBody">
+                        <tr>
+                            <td colspan="5" class="no-data">Загрузка данных...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="pagination">
+                <button class="btn btn-small" id="prevPage">← Предыдущая</button>
+                <span class="page-info" id="pageInfo">Страница 1 из 1</span>
+                <button class="btn btn-small" id="nextPage">Следующая →</button>
+            </div>
+        </section>
+
+        <!-- Дополнительная аналитика -->
+        <section class="analytics-section">
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <h3>🎯 Топ коэффициенты</h3>
+                    <div class="top-coefficients" id="topCoefficients">
+                        <div class="no-data">Нет данных</div>
+                    </div>
+                </div>
+                
+                <div class="analytics-card">
+                    <h3>⏰ Активные часы</h3>
+                    <div class="active-hours" id="activeHours">
+                        <div class="no-data">Нет данных</div>
+                    </div>
+                </div>
+                
+                <div class="analytics-card">
+                    <h3>📊 Статистика состояний</h3>
+                    <div class="game-states" id="gameStates">
+                        <div class="no-data">Нет данных</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Экспорт и настройки -->
+        <section class="export-section">
+            <div class="export-options">
+                <h3>💾 Экспорт данных</h3>
+                <div class="export-buttons">
+                    <button class="btn btn-secondary" id="exportJSON">JSON</button>
+                    <button class="btn btn-secondary" id="exportCSV">CSV</button>
+                    <button class="btn btn-secondary" id="exportExcel">Excel</button>
+                    <button class="btn btn-secondary" id="exportChart">График (PNG)</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Модальные окна -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <h3>Подтверждение действия</h3>
+            <p id="confirmMessage">Вы уверены, что хотите выполнить это действие?</p>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="cancelAction">Отмена</button>
+                <button class="btn btn-primary" id="confirmAction">Подтвердить</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

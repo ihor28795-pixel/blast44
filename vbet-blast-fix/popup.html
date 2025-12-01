@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLAST Monitor</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="popup-container">
+        <!-- Заголовок -->
+        <div class="header">
+            <div class="logo">
+                <span class="icon">🎯</span>
+                <h1>BLAST Monitor</h1>
+            </div>
+            <div class="status-indicator" id="statusIndicator">
+                <span class="status-dot" id="statusDot"></span>
+                <span class="status-text" id="statusText">Неактивен</span>
+            </div>
+        </div>
+
+        <!-- Основная информация -->
+        <div class="main-info" id="mainInfo">
+            <div class="current-coefficient">
+                <div class="coefficient-label">Текущий коэффициент</div>
+                <div class="coefficient-value" id="currentCoefficient">--</div>
+                <div class="coefficient-time" id="coefficientTime">--:--:--</div>
+            </div>
+            
+            <div class="game-state">
+                <div class="state-label">Состояние игры</div>
+                <div class="state-value" id="gameState">Не определено</div>
+                <div class="state-details" id="gameStateDetails">Ожидание данных...</div>
+            </div>
+        </div>
+
+        <!-- Управление -->
+        <div class="controls">
+            <button class="control-btn primary" id="startStopBtn">
+                <span class="btn-icon">▶️</span>
+                <span class="btn-text">Запустить</span>
+            </button>
+            
+            <button class="control-btn secondary" id="refreshBtn">
+                <span class="btn-icon">🔄</span>
+                <span class="btn-text">Обновить</span>
+            </button>
+        </div>
+
+        <!-- Статистика -->
+        <div class="stats-section">
+            <h3>📊 Статистика</h3>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value" id="todayCount">0</div>
+                    <div class="stat-label">Сегодня</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="maxCoefficient">0.00</div>
+                    <div class="stat-label">Макс</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="minCoefficient">0.00</div>
+                    <div class="stat-label">Мин</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="avgCoefficient">0.00</div>
+                    <div class="stat-label">Средний</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Последние записи -->
+        <div class="recent-section">
+            <h3>🕒 Последние записи</h3>
+            <div class="recent-list" id="recentList">
+                <div class="no-data">Нет данных</div>
+            </div>
+        </div>
+
+        <!-- Дополнительные действия -->
+        <div class="actions-section">
+            <button class="action-btn" id="viewHistoryBtn">
+                <span class="btn-icon">📈</span>
+                <span class="btn-text">История</span>
+            </button>
+            
+            <button class="action-btn" id="exportBtn">
+                <span class="btn-icon">💾</span>
+                <span class="btn-text">Экспорт</span>
+            </button>
+            
+            <button class="action-btn" id="settingsBtn">
+                <span class="btn-icon">⚙️</span>
+                <span class="btn-text">Настройки</span>
+            </button>
+        </div>
+
+        <!-- Индикатор обновления -->
+        <div class="update-indicator" id="updateIndicator">
+            <div class="spinner"></div>
+            <span>Обновление...</span>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
